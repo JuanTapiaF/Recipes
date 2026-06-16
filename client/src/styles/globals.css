@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 20 14% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 4%;
+
+    --primary: 142 71% 35%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 60 5% 96%;
+    --secondary-foreground: 24 10% 10%;
+
+    --muted: 60 5% 96%;
+    --muted-foreground: 25 5% 45%;
+
+    --accent: 142 50% 92%;
+    --accent-foreground: 142 71% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 20 6% 90%;
+    --input: 20 6% 90%;
+    --ring: 142 71% 35%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 20 14% 8%;
+    --foreground: 60 9% 96%;
+
+    --card: 24 10% 11%;
+    --card-foreground: 60 9% 96%;
+
+    --popover: 24 10% 11%;
+    --popover-foreground: 60 9% 96%;
+
+    --primary: 142 65% 45%;
+    --primary-foreground: 144 80% 8%;
+
+    --secondary: 24 7% 18%;
+    --secondary-foreground: 60 9% 96%;
+
+    --muted: 24 7% 18%;
+    --muted-foreground: 24 5% 64%;
+
+    --accent: 142 30% 18%;
+    --accent-foreground: 142 60% 80%;
+
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 24 7% 20%;
+    --input: 24 7% 20%;
+    --ring: 142 65% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Visible focus outlines for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Visually hidden until focused - used for the "skip to content" link */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50
+      focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
